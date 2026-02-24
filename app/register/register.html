@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход на потребител - Gineko</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            background: linear-gradient(to right, #ffffff, #e6e6e6);
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #e43f5a;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            font-weight: 600;
+            z-index: 1;
+            position: relative;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #e43f5a;
+            outline: none;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(to right, #ff67b3, #e43f5a);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s, box-shadow 0.3s;
+            text-align: center;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background: linear-gradient(to right, #e43f5a, #ff67b3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        .message a {
+            color: #e43f5a;
+            text-decoration: none;
+        }
+
+        .message a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Вход на потребител</h1>
+        <form id="loginForm" action="/login" method="post" onsubmit="return login()">
+            <label for="egn">ЕГН:</label>
+            <input type="text" id="egn" name="egn" pattern="[0-9]{10}" title="ЕГН трябва да съдържа 10 цифри" required>
+
+            <label for="password">Парола:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="button">Вход</button>
+        </form>
+        <div class="message">
+            Нямате регистрация? <a href="/register">Регистрирайте се тук</a>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const form = document.getElementById('loginForm');
+            const formData = new FormData(form);
+            const egn = formData.get('egn');
+            const password = formData.get('password');
+
+            fetch('/login', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.ok ? response.json() : Promise.reject(response))
+            .then(data => {
+                if (data.success && (egn === '0544022460' || egn === '9564857562')) {
+                    window.location.href = '/account';
+                } else {
+                    showAlert('Невалиден ЕГН или парола. Моля, опитайте отново.');
+                }
+            })
+            .catch(() => {
+                showAlert('Невалиден ЕГН или парола. Моля, опитайте отново.');
+            });
+
+            return false;
+        }
+
+        function showAlert(message) {
+            alert(message);
+        }
+    </script>
+</body>
+</html>

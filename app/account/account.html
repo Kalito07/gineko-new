@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bg" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вашият профил - Gineko</title>
+    <style>
+        body{font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #ffe6f2, #f9f9f9);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  max-width: 700px;
+  padding: 40px;
+  background: #ffffff;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(
+    circle at bottom right,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(-10deg);
+}
+
+h3 {
+  color: #d63384;
+  margin-bottom: 24px;
+  font-size: 2rem;
+  z-index: 1;
+  position: relative;
+}
+
+.profile-info {
+  margin-bottom: 30px;
+  z-index: 1;
+  position: relative;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+  z-index: 1;
+  position: relative;
+}
+
+.form-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #d63384;
+  border-radius: 5px;
+  box-sizing: border-box;
+  margin-top: 5px;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #e43f5a;
+  outline: none;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  font-size: 1rem;
+  border: none;
+  color: #fff;
+  z-index: 1;
+  position: relative;
+}
+
+.btn-success {
+  background: linear-gradient(to right, #ff66b2, #e43f5a);
+}
+
+.btn-success:hover {
+  background: linear-gradient(to right, #e43f5a, #ff66b2);
+}
+
+.btn-danger {
+  background: linear-gradient(to right, #ff3366, #e6004c);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(to right, #e6004c, #ff3366);
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #ff6699, #e60073);
+  margin-top: 20px;
+  display: block;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, #e60073, #ff6699);
+}
+
+.appointment-navigation {
+  margin-top: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.profile-pic {
+  margin-bottom: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.profile-pic img {
+  max-width: 150px;
+  border-radius: 50%;
+  border: 4px solid #d63384;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-group.file-input {
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+.form-group.file-input input {
+  border: none;
+  padding: 0;
+  margin-top: 10px;
+}
+    </style>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body ng-controller="accountController">
+    <div class="container">
+        <h3 class="my-4">Вашият профил</h3>
+        <div class="profile-info">
+            <div class="profile-pic">
+                <img ng-src="{{user.profilePic}}" alt="Profile Picture">
+            </div>
+            <p><strong>ЕГН:</strong> {{user.egn}}</p>
+
+            <form name="profileForm" ng-submit="updateProfile()">
+                <div class="form-group file-input">
+                    <label for="profilePic">Добавете профилна снимка:</label>
+                    <input type="file" id="profilePic" name="profilePic" class="form-control" file-model="user.newProfilePic">
+                </div>
+                <div class="form-group">
+                    <label for="fname">Вашите 3 имена:</label>
+                    <input type="text" id="fname" name="fname" ng-model="user.name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Вашият адрес:</label>
+                    <input type="text" id="address" name="address" ng-model="user.address" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="tel">Вашият телефонен номер:</label>
+                    <input type="tel" id="tel" name="tel" ng-model="user.tel" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Дата на раждане:</label>
+                    <input type="date" id="dob" name="dob" ng-model="user.dob" class="form-control">
+                </div>
+                <div class="button-container">
+                    <button type="submit" class="btn btn-success">Обнови информация</button>
+                    <button type="button" class="btn btn-danger" ng-click="logout()">Излизане</button>
+                </div>
+            </form>
+        </div>
+        <div class="appointment-navigation">
+            <button class="btn btn-primary" ng-click="navigateToAppointments()">Запазени часове</button>
+        </div>
+    </div>
+</body>
+</html>

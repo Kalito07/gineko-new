@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Начало - Gineko</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(to right, #ffffff, #e6e6e6);
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #e43f5a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 3.5rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 1;
+            position: relative;
+        }
+
+        .features {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 1;
+            position: relative;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #e43f5a, #f96c6c);
+            border-radius: 0 10px 10px 0;
+            z-index: 1;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature h3 {
+            color: #e43f5a;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature p {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(to right, #ff67b3, #e43f5a);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s, box-shadow 0.3s;
+            text-align: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background: linear-gradient(to right, #e43f5a, #ff67b3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .faq {
+            margin-top: 60px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .faq h2 {
+            text-align: center;
+            color: #e43f5a;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .faq-item h3 {
+            background: linear-gradient(to right, #e43f5a, #f96c6c);
+            color: #fff;
+            padding: 20px;
+            margin: 0;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .faq-item h3:hover {
+            background: linear-gradient(to right, #f96c6c, #e43f5a);
+        }
+
+        .faq-item p {
+            color: #666;
+            padding: 20px;
+            margin: 0;
+            line-height: 1.6;
+            display: none;
+            background: #f9f9f9;
+        }
+
+        .faq-item h3::after {
+            content: ' ▼';
+            font-size: 0.8rem;
+            color: #fff;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item h3.active::after {
+            transform: rotate(-180deg);
+        }
+
+        .faq-item p.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gineko</h1>
+        <div class="welcome-message">
+            <p>Добре дошли в Gineko!</p>
+            <p>Нашата мисия е да предложим лесно и удобно приложение за запазване на часове за гинекологични прегледи, което ще ви освободи от стреса и объркванията, свързани с традиционните методи.</p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Интуитивен и удобен интерфейс</h3>
+                <p>Нашето приложение предлага прост и лесен за използване интерфейс, който ви позволява бързо и лесно да запазвате часове за преглед.</p>
+            </div>
+            <div class="feature">
+                <h3>Персонализирано обслужване</h3>
+                <p>Софтуерът анализира въведената от вас информация, за да определи най-подходящия за вас час за преглед, при необходимост с приоритет.</p>
+            </div>
+            <div class="feature">
+                <h3>Сигурност и надеждност</h3>
+                <p>Гарантираме защита на вашите данни и надеждност на системата чрез съвременни технологии и стандарти за сигурност.</p>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <a href="/registration" class="button">Регистрация</a>
+            <a href="/login" class="button">Вход</a>
+        </div>
+
+        <div class="faq">
+            <h2>Често задавани въпроси</h2>
+            <div class="faq-item">
+                <h3>Как мога да се регистрирам?</h3>
+                <p>Можете да се регистрирате, като кликнете на бутона "Регистрация" в горната част на страницата и попълните необходимата информация.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Как се гарантира сигурността на моите данни?</h3>
+                <p>Използваме съвременни технологии и стандарти за сигурност, за да гарантираме защитата на вашите данни.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Мога ли да променя запазения час?</h3>
+                <p>Да, можете да промените запазения час, като влезете в профила си и изберете опцията за промяна на часа.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Какво да правя, ако имам проблем със запазването на час?</h3>
+                <p>Ако имате проблем със запазването на час, моля свържете се с нашата поддръжка на support@gineko.com или на телефон +359 123 456 789.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-item h3').forEach(item => {
+            item.addEventListener('click', () => {
+                const content = item.nextElementSibling;
+                item.classList.toggle('active');
+                content.classList.toggle('show');
+            });
+        });
+    </script>
+    <script src="node_modules/angular/angular.min.js"></script>
+    <script src="node_modules/angular-route/angular-route.min.js"></script>
+    <script src="app.js"></script>
+    <script src="homeController.js"></script>
+    <script src="registrationController.js"></script>
+    <script src="loginController.js"></script>
+</body>
+</html>

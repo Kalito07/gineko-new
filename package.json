@@ -1,0 +1,17 @@
+{
+  "name": "gineko-new",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+  },
+  "keywords": ["angularjs", "web", "app"],
+  "author": "Your Name <your-email@example.com>",
+  "license": "ISC",
+  "description": "A brief description of what your project does.",
+  "dependencies": {
+    "angular": "^1.8.2",
+    "angular-route": "^1.8.2"
+  }
+}

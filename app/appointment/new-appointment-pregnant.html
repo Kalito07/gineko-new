@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запазване на Час - Gineko</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(to right, #ffffff, #e6e6e6);
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h3 {
+            color: #e43f5a;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 2rem;
+        }
+
+        p {
+            text-align: center;
+            color: #333;
+            font-size: 1rem;
+            margin: 10px 0;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-check-inline {
+            margin-right: 20px;
+        }
+
+        .form-check-input {
+            margin-right: 10px;
+        }
+
+        .symptoms-form {
+            margin-top: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+
+        .checkbox-group label {
+            display: inline;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(to right, #ff67b3, #e43f5a);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s, box-shadow 0.3s;
+            text-align: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #e43f5a, #ff67b3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .d-flex {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Час за бременни</h3>
+        <p>Вид на посещението:</p>
+
+        <form name="appointmentForm" ng-submit="submitForm()">
+            <div class="radio-group d-flex">
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" id="type-true" name="visitType" ng-model="visitType" value="true" required />
+                    <label class="form-check-label" for="type-true">Женска консултация (Профилактичен преглед)</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" id="type-false" name="visitType" ng-model="visitType" value="false" required />
+                    <label class="form-check-label" for="type-false">Гинекологичен преглед</label>
+                </div>
+            </div>
+
+            <div ng-if="visitType === 'false'" class="symptoms-form">
+                <fieldset>
+                    <legend>Симптоми:</legend>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="symptom1" ng-model="symptoms.fever" ng-disabled="visitType === 'true'" />
+                        <label for="symptom1">Повишена температура</label><br />
+
+                        <input type="checkbox" id="symptom2" ng-model="symptoms.bleeding" ng-disabled="visitType === 'true'" />
+                        <label for="symptom2">Кървене</label><br />
+
+                        <input type="checkbox" id="symptom3" ng-model="symptoms.abdominalPain" ng-disabled="visitType === 'true'" />
+                        <label for="symptom3">Болка в коремната област</label><br />
+
+                        <input type="checkbox" id="symptom4" ng-model="symptoms.reducedMovement" ng-disabled="visitType === 'true'" />
+                        <label for="symptom4">Намалено движение на плода / Неусещане на плода</label><br />
+
+                        <input type="checkbox" id="symptom5" ng-model="symptoms.shortnessOfBreath" ng-disabled="visitType === 'true'" />
+                        <label for="symptom5">Задух</label><br />
+
+                        <input type="checkbox" id="symptom6" ng-model="symptoms.burningUrination" ng-disabled="visitType === 'true'" />
+                        <label for="symptom6">Парене и болка при уриниране</label><br />
+
+                        <input type="checkbox" id="symptom7" ng-model="symptoms.cramps" ng-disabled="visitType === 'true'" />
+                        <label for="symptom7">Крампи</label><br />
+
+                        <input type="checkbox" id="symptom8" ng-model="symptoms.diarrheaConstipation" ng-disabled="visitType === 'true'" />
+                        <label for="symptom8">Диария / Запек</label><br />
+
+                        <input type="checkbox" id="symptom9" ng-model="symptoms.dizziness" ng-disabled="visitType === 'true'" />
+                        <label for="symptom9">Признаци на замаяност</label><br />
+
+                        <input type="checkbox" id="symptom10" ng-model="symptoms.vaginalDischarge" ng-disabled="visitType === 'true'" />
+                        <label for="symptom10">Необичайно вагинално течение</label><br />
+
+                        <input type="checkbox" id="symptom11" ng-model="symptoms.severeItching" ng-disabled="visitType === 'true'" />
+                        <label for="symptom11">Силен сърбеж</label><br />
+
+                        <input type="checkbox" id="symptom12" ng-model="symptoms.severeNausea" ng-disabled="visitType === 'true'" />
+                        <label for="symptom12">Силно гадене (повече от обикновеното)</label><br />
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="d-flex">
+                <button type="submit" class="btn">Продължи</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

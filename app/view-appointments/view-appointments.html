@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bg" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запазени часове - Gineko</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: linear-gradient(to right, #ffffff, #e6e6e6);
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h3 {
+            color: #e43f5a;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .table {
+            width: 100%;
+            margin-bottom: 1rem;
+            color: #212529;
+            background-color: transparent;
+            z-index: 1;
+            position: relative;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            vertical-align: top;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .table th {
+            vertical-align: bottom;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table-bordered {
+            border: 1px solid #dee2e6;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s, transform 0.2s;
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #ff67b3, #e43f5a);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #e43f5a, #ff67b3);
+            transform: scale(1.05);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .message {
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .message a {
+            color: #e43f5a;
+            text-decoration: none;
+        }
+
+        .message a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body ng-controller="ViewAppointmentsController">
+    <div class="container">
+        <h3>Запазени часове</h3>
+
+        <div ng-show="hasAppointment">
+            <p>Вашите запазени часове:</p>
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Час</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="date in dates">
+                        <td>{{ date | date:'dd.MM.yyyy' }}</td>
+                        <td>{{ date | date:'HH:mm' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div ng-show="!hasAppointment">
+            <p>Нямате запазени часове</p>
+        </div>
+
+        <div class="text-center">
+            <br />
+            <p>Запазете си нов час:</p>
+            <button class="btn btn-primary" ng-click="navigateToNewAppointment()">Запази</button>
+        </div>
+    </div>
+
+    <script src="node_modules/angular/angular.min.js"></script>
+    <script src="node_modules/angular-route/angular-route.min.js"></script>
+    <script src="app.js"></script>
+    <script src="view-appointments/viewAppointmentsController.js"></script>
+</body>
+</html>
